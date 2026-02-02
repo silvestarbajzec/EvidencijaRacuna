@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Računi kuća</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    body{margin:0;font-family:system-ui;background:#0b1020;color:#e5e7eb}
+    .wrap{max-width:900px;margin:auto;padding:20px}
+    button{padding:10px 14px;border-radius:10px;border:0;background:#2563eb;color:#fff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Računi kuća</h1>
+    <button onclick="add()">+ Dodaj račun</button>
+    <ul id="list"></ul>
+  </div>
+<script>
+const KEY="racuni_kuca";
+const list=document.getElementById("list");
+let data=JSON.parse(localStorage.getItem(KEY)||"[]");
+function render(){list.innerHTML="";data.forEach(x=>{const li=document.createElement("li");li.textContent=x;list.appendChild(li);});}
+function add(){const v=prompt("Iznos računa"); if(v){data.push(v); localStorage.setItem(KEY,JSON.stringify(data)); render();}}
+render();
+</script>
+</body>
+</html>
